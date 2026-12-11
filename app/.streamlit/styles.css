@@ -1,0 +1,54 @@
+/* RTL + Persian typography. The @font-face block is prepended at runtime (base64). */
+html, body, .stApp, [data-testid="stSidebar"], [data-testid="stMarkdownContainer"],
+.stChatMessage, .stTextInput, .stTextArea, .stSelectbox, .stMultiSelect, .stFileUploader {
+  direction: rtl;
+  text-align: right;
+}
+
+html, body, .stApp, p, h1, h2, h3, h4, h5, h6, label, li, td, th, input, textarea, button,
+[data-testid="stMarkdownContainer"], [data-testid="stCaptionContainer"] {
+  font-family: "Vazirmatn", "Vazir", Tahoma, "Segoe UI", sans-serif !important;
+}
+
+/* keep icon fonts intact */
+[data-testid="stIconMaterial"], .material-icons, .material-symbols-rounded {
+  font-family: "Material Symbols Rounded" !important;
+  direction: ltr;
+}
+
+/* sidebar sits on the right in RTL */
+section[data-testid="stSidebar"] > div { direction: rtl; }
+
+/* chat */
+.stChatMessage { direction: rtl; }
+[data-testid="stChatInput"] textarea { direction: rtl; text-align: right; }
+
+/* code, paths and numbers stay left-to-right */
+code, pre, .ltr { direction: ltr; text-align: left; unicode-bidi: plaintext; }
+table { direction: rtl; }
+[data-testid="stMetric"] { text-align: right; }
+
+/* citation chips */
+.cite-chip {
+  display: inline-block; margin: 2px 0 2px 6px; padding: 2px 10px;
+  border-radius: 999px; background: #e8f0fe; color: #1d4ed8; font-size: 0.85rem;
+}
+.src-meta { color: #6b7280; font-size: 0.85rem; }
+.refusal { color: #b45309; }
+
+/* Persian labels for the built-in file uploader (Streamlit ships English strings) */
+[data-testid="stFileUploaderDropzoneInstructions"] > div { display: none; }
+[data-testid="stFileUploaderDropzoneInstructions"]::before {
+  content: "فایل‌ها را اینجا رها کنید (PDF، PNG، JPG)";
+  font-size: 0.95rem; color: #374151;
+}
+[data-testid="stFileUploaderDropzone"] button[data-testid="stBaseButton-secondary"] [data-testid="stMarkdownContainer"] {
+  display: none;
+}
+[data-testid="stFileUploaderDropzone"] button[data-testid="stBaseButton-secondary"]::after {
+  content: "انتخاب فایل"; font-size: 0.9rem;
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+}
+
+/* long file names / model ids keep their own direction without breaking the line layout */
+.ltr-inline { unicode-bidi: isolate; direction: ltr; }
